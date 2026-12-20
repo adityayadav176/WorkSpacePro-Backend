@@ -47,7 +47,7 @@ const deleteNote = asyncHandler(async (req, res) => {
     });
 
     if (!deletedNote) {
-        throw new ApiError(404, "Note not found");
+        throw new ApiError(404, "Note not found or you are not allowed to perform this task");
     }
 
     return res.status(200).json(
@@ -123,7 +123,7 @@ const getAllNotes = asyncHandler(async (req, res) => {
         .skip(skip)
         .limit(limit);
 
-    const totalNotes = await Notes.countDocuments(query);
+    const totalNotes = notes.length;
 
     return res.status(200).json(
         new ApiResponse(
