@@ -12,6 +12,8 @@ const connectToMongo = async () => {
   }
 };
 
+console.log("mongodb uri", process.env.MONGO_URI);
+
 export {
   connectToMongo
 }
